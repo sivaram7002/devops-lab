@@ -50,7 +50,7 @@ jobs:
 
       - name: Build & Push Image to ACR
         run: |
-          ACR_NAME="notesapiacrsivaram"
+          ACR_NAME="notesapiacrsivaram2"
           az acr login --name $ACR_NAME
           docker build -t $ACR_NAME.azurecr.io/notes-api:latest .
           docker push $ACR_NAME.azurecr.io/notes-api:latest
@@ -64,5 +64,5 @@ jobs:
         run: |
           az containerapp update \
             --name notes-api \
-            --resource-group notes-api-rg \
-            --image notesapiacrsivaram.azurecr.io/notes-api:latest
+            --resource-group notes-api-rg-v2 \
+            --image notesapiacrsivaram2.azurecr.io/notes-api:latest
