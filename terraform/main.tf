@@ -12,7 +12,7 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "rg" {
-  name     = "notes-api-rg2"
+  name     = "notes-api-rg-v2"
   location = "Central India"
 }
 
