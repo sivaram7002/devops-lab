@@ -11,9 +11,8 @@ provider "azurerm" {
   features {}
 }
 
-resource "azurerm_resource_group" "rg" {
-  name     = "notes-api-rg-v2"
-  location = "Central India"
+data "azurerm_resource_group" "rg" {
+  name = "notes-api-rg-v2"
 }
 
 data "azurerm_container_registry" "acr" {
@@ -21,10 +20,9 @@ data "azurerm_container_registry" "acr" {
   resource_group_name = azurerm_resource_group.rg.name
 }
 
-resource "azurerm_container_app_environment" "env" {
+data "azurerm_container_app_environment" "env" {
   name                = "notes-api-env"
-  location            = azurerm_resource_group.rg.location
-  resource_group_name = azurerm_resource_group.rg.name
+  resource_group_name = data.azurerm_resource_group.rg.name
 }
 
 resource "azurerm_container_app" "app" {
