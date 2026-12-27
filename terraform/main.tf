@@ -12,12 +12,12 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "rg" {
-  name     = "notes-api-rg"
+  name     = "notes-api-rg2"
   location = "Central India"
 }
 
 resource "azurerm_container_registry" "acr" {
-  name                = "notesapiacrsivaram"
+  name                = "notesapiacrsivaram2"
   resource_group_name = azurerm_resource_group.rg.name
   location            = azurerm_resource_group.rg.location
   sku                 = "Basic"

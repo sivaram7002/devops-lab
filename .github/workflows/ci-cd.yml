@@ -31,12 +31,6 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
-      - name: Terraform Init & Apply (Create RG, ACR, Container App)
-        working-directory: ./terraform
-        run: |
-          terraform init
-          terraform apply -auto-approve
-
       - name: Azure Login
         uses: azure/login@v2
         with:
@@ -48,12 +42,23 @@ jobs:
               "tenantId": "${{ secrets.AZURE_TENANT_ID }}"
             }
 
+      - name: Terraform Init & Create RG + ACR
+        working-directory: ./terraform
+        run: |
+          terraform init
+          terraform apply -target=azurerm_resource_group.rg -target=azurerm_container_registry.acr -auto-approve
+
       - name: Build & Push Image to ACR
         run: |
           ACR_NAME="notesapiacrsivaram"
           az acr login --name $ACR_NAME
           docker build -t $ACR_NAME.azurecr.io/notes-api:latest .
           docker push $ACR_NAME.azurecr.io/notes-api:latest
+
+      - name: Terraform Apply Full Infra (Container App)
+        working-directory: ./terraform
+        run: |
+          terraform apply -auto-approve
 
       - name: Update Azure Container App
         run: |
