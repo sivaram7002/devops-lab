@@ -16,12 +16,9 @@ resource "azurerm_resource_group" "rg" {
   location = "Central India"
 }
 
-resource "azurerm_container_registry" "acr" {
+data "azurerm_container_registry" "acr" {
   name                = "notesapiacrsivaram2"
   resource_group_name = azurerm_resource_group.rg.name
-  location            = azurerm_resource_group.rg.location
-  sku                 = "Basic"
-  admin_enabled       = true
 }
 
 resource "azurerm_container_app_environment" "env" {
@@ -38,19 +35,19 @@ resource "azurerm_container_app" "app" {
 
   secret {
     name  = "acr-password"
-    value = azurerm_container_registry.acr.admin_password
+    value = data.azurerm_container_registry.acr.admin_password
   }
 
   registry {
-    server               = azurerm_container_registry.acr.login_server
-    username             = azurerm_container_registry.acr.admin_username
+    server               = data.azurerm_container_registry.acr.login_server
+    username             = data.azurerm_container_registry.acr.admin_username
     password_secret_name = "acr-password"
   }
 
   template {
     container {
       name   = "notes-api"
-      image  = "${azurerm_container_registry.acr.login_server}/notes-api:latest"
+      image  = "${data.azurerm_container_registry.acr.login_server}/notes-api:latest"
       cpu    = 0.25
       memory = "0.5Gi"
     }
@@ -71,5 +68,5 @@ output "app_url" {
 }
 
 output "acr_login_server" {
-  value = azurerm_container_registry.acr.login_server
+  value = data.azurerm_container_registry.acr.login_server
 }
