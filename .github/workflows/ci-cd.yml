@@ -60,6 +60,7 @@ jobs:
           terraform init
           terraform import azurerm_resource_group.rg /subscriptions/${{ secrets.AZURE_SUBSCRIPTION_ID }}/resourceGroups/notes-api-rg-v2 || true
           terraform import azurerm_container_registry.acr /subscriptions/${{ secrets.AZURE_SUBSCRIPTION_ID }}/resourceGroups/notes-api-rg-v2/providers/Microsoft.ContainerRegistry/registries/notesapiacrsivaram2 || true
+          terraform import azurerm_container_app_environment.env /subscriptions/${{ secrets.AZURE_SUBSCRIPTION_ID }}/resourceGroups/notes-api-rg-v2/providers/Microsoft.App/managedEnvironments/notes-api-env || true
           terraform apply -auto-approve
 
       - name: Update Azure Container App
