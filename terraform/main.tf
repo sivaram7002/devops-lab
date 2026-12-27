@@ -17,7 +17,7 @@ data "azurerm_resource_group" "rg" {
 
 data "azurerm_container_registry" "acr" {
   name                = "notesapiacrsivaram2"
-  resource_group_name = azurerm_resource_group.rg.name
+  resource_group_name = data.azurerm_resource_group.rg.name
 }
 
 data "azurerm_container_app_environment" "env" {
@@ -27,7 +27,7 @@ data "azurerm_container_app_environment" "env" {
 
 resource "azurerm_container_app" "app" {
   name                         = "notes-api"
-  container_app_environment_id = azurerm_container_app_environment.env.id
+  container_app_environment_id = data.azurerm_container_app_environment.env.id
   resource_group_name          = azurerm_resource_group.rg.name
   revision_mode                = "Single"
 
